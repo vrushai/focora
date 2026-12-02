@@ -20,6 +20,7 @@ export type Database = {
           doubt_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doubt_id: string
@@ -42,33 +43,37 @@ export type Database = {
       }
       doubt_library: {
         Row: {
-          answer: Json
+          answer: NonNullable<Json>
           author_name: string
           created_at: string
           hearts: number
           id: string
+          is_published: boolean
           question: string
           subject: string
           topic: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          answer?: Json
+          answer?: NonNullable<Json>
           author_name?: string
           created_at?: string
           hearts?: number
           id?: string
+          is_published?: boolean
           question: string
           subject?: string
           topic?: string
           user_id?: string | null
         }
         Update: {
-          answer?: Json
+          answer?: NonNullable<Json>
           author_name?: string
           created_at?: string
           hearts?: number
           id?: string
+          is_published?: boolean
           question?: string
           subject?: string
           topic?: string
@@ -78,7 +83,7 @@ export type Database = {
       }
       doubts: {
         Row: {
-          answer: Json
+          answer: NonNullable<Json>
           created_at: string
           id: string
           question: string
@@ -86,8 +91,9 @@ export type Database = {
           topic: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answer?: Json
+          answer?: NonNullable<Json>
           created_at?: string
           id?: string
           question: string
@@ -96,7 +102,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
-          answer?: Json
+          answer?: NonNullable<Json>
           created_at?: string
           id?: string
           question?: string
@@ -118,6 +124,7 @@ export type Database = {
           topics: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exam_date: string
@@ -158,6 +165,7 @@ export type Database = {
           task_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accumulated_seconds?: number
           actual_min?: number
@@ -206,6 +214,7 @@ export type Database = {
           status_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           group_id: string
@@ -240,6 +249,7 @@ export type Database = {
           reply_to: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -280,6 +290,7 @@ export type Database = {
           task_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           task_id: string
           user_id?: string
@@ -309,6 +320,7 @@ export type Database = {
           priority: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           created_at?: string
@@ -350,6 +362,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           category?: string
@@ -381,6 +394,7 @@ export type Database = {
           source_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           awarded_at?: string
           id?: string
@@ -409,7 +423,7 @@ export type Database = {
           id: string
           leave_warning: boolean
           name: string
-          notification_prefs: Json
+          notification_prefs: NonNullable<Json>
           onboarded: boolean
           points: number
           problem: string
@@ -418,6 +432,7 @@ export type Database = {
           study_hours: string
           subjects: string[]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custom_focus_min?: number
@@ -427,7 +442,7 @@ export type Database = {
           id: string
           leave_warning?: boolean
           name?: string
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           onboarded?: boolean
           points?: number
           problem?: string
@@ -445,7 +460,7 @@ export type Database = {
           id?: string
           leave_warning?: boolean
           name?: string
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           onboarded?: boolean
           points?: number
           problem?: string
@@ -465,6 +480,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           goal?: string
@@ -501,6 +517,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -578,7 +595,7 @@ export type Database = {
         Args: { _code: string; _name: string }
         Returns: string
       }
-      reset_own_points: { Args: never; Returns: undefined }
+      reset_own_points: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_focus_session_paused: {
         Args: { _paused: boolean; _session_id: string }
         Returns: undefined

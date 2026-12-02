@@ -64,6 +64,13 @@
       "when": 1793101477693,
       "tag": "0008_allow_notification_prefs_update",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796220700895,
+      "tag": "0009_limit_library_to_published_entries",
+      "breakpoints": true
     }
   ]
 }

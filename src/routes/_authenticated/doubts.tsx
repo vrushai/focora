@@ -53,7 +53,7 @@ function DoubtsPage() {
       const res = await solve({ data: { ...base, grade: profile?.grade ?? "", mode, previous: prev } });
       setAnswer(res);
       if (mode === "default") {
-        const { data } = await supabase.from("doubts").insert({ question: base.question, subject: base.subject, topic: base.topic, answer: res as unknown as Json }).select().single();
+        const { data } = await supabase.from("doubts").insert({ question: base.question, subject: base.subject, topic: base.topic, answer: res as unknown as NonNullable<Json> }).select().single();
         setCurrent({ ...base, id: data?.id });
       } else if (current?.id) {
         await supabase.from("doubts").update({ answer: res }).eq("id", current.id);
@@ -93,7 +93,7 @@ function DoubtsPage() {
     if (!user || !current || !answer || !shareKey) return;
     const { error } = await supabase.from("doubt_library").insert({
       subject: current.subject, topic: current.topic, question: current.question,
-      answer: answer as unknown as Json, author_name: profile?.name || "Student", user_id: user.id,
+      answer: answer as unknown as NonNullable<Json>, author_name: profile?.name || "Student", user_id: user.id, is_published: true,
     });
     if (error) { toast.error("Couldn't share to the library — please try again."); return; }
     setShared((p) => ({ ...p, [shareKey]: true }));
