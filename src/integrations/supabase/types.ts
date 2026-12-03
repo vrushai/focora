@@ -206,6 +206,88 @@ export type Database = {
           },
         ]
       }
+      group_focus_participants: {
+        Row: {
+          group_id: string
+          joined_at: string
+          session_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          group_id: string
+          joined_at?: string
+          session_id: string
+          user_id?: string
+        }
+        Update: {
+          group_id?: string
+          joined_at?: string
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_focus_participants_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "study_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_focus_participants_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "group_focus_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_focus_sessions: {
+        Row: {
+          created_at: string
+          created_by: string
+          ends_at: string | null
+          finished_at: string | null
+          group_id: string
+          id: string
+          planned_min: number
+          started_at: string | null
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          ends_at?: string | null
+          finished_at?: string | null
+          group_id: string
+          id?: string
+          planned_min: number
+          started_at?: string | null
+          subject?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          ends_at?: string | null
+          finished_at?: string | null
+          group_id?: string
+          id?: string
+          planned_min?: number
+          started_at?: string | null
+          subject?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_focus_sessions_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "study_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_members: {
         Row: {
           display_name: string
@@ -479,6 +561,8 @@ export type Database = {
           invite_code: string
           name: string
           owner_id: string
+          today_goal: string
+          today_goal_date: string | null
         }
         ComputedFields: never
         Insert: {
@@ -488,6 +572,8 @@ export type Database = {
           invite_code?: string
           name: string
           owner_id?: string
+          today_goal?: string
+          today_goal_date?: string | null
         }
         Update: {
           created_at?: string
@@ -496,6 +582,8 @@ export type Database = {
           invite_code?: string
           name?: string
           owner_id?: string
+          today_goal?: string
+          today_goal_date?: string | null
         }
         Relationships: []
       }
@@ -595,6 +683,8 @@ export type Database = {
         Args: { _code: string; _name: string }
         Returns: string
       }
+      join_group_focus: { Args: { _session_id: string }; Returns: undefined }
+      leave_group_focus: { Args: { _session_id: string }; Returns: undefined }
       reset_own_points: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_focus_session_paused: {
         Args: { _paused: boolean; _session_id: string }
@@ -602,6 +692,10 @@ export type Database = {
       }
       start_focus_session: {
         Args: { _planned_min: number; _subject: string; _task_id: string }
+        Returns: string
+      }
+      start_group_focus: {
+        Args: { _group_id: string; _planned_min: number; _subject: string }
         Returns: string
       }
       toggle_doubt_heart: { Args: { _doubt_id: string }; Returns: boolean }
