@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Keep the reusable app logo in `src/components/Logo.tsx` backed by the supplied Focora symbol asset, with its favicon derived from that same symbol for brand consistency.
+- Keep planner allocation deterministic in a pure helper so deadlines, exam urgency, breaks, and overflow are testable without UI state.
+- Treat group-focus RPCs and their database timestamps as authoritative; clients may join only through membership-checked functions so every participant shares one clock.
