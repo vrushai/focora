@@ -47,7 +47,7 @@ function dateOnlyDaysBetween(from: Date, to: string) {
 }
 
 export function scorePlannerTask(task: PlannerTask, exams: PlannerExam[], now = new Date()) {
-  let score = PRIORITY_SCORE[task.priority] ?? PRIORITY_SCORE.medium ?? 20;
+  let score = PRIORITY_SCORE[task.priority] ?? PRIORITY_SCORE["medium"] ?? 20;
   const reasons = [task.priority === "high" ? "High priority" : task.priority === "low" ? "Low priority" : "Medium priority"];
 
   if (task.due_at) {
